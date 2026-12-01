@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6f5">
+  <meta name="description" content="Explore common operational amplifier circuits and simulate their DC, AC, and transient response.">
+  <title>Yashwant Sinha - Opamp Simulations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Yashwant Sinha Opamp Simulations home"><span class="brand-mark">±</span><span><b>YASHWANT SINHA</b><small>OPAMP SIMULATIONS</small></span></a>
+    <div class="topbar-center"><span class="eyebrow">INTERACTIVE LEARNING ENVIRONMENT</span><span id="topologyName">Inverting amplifier</span></div>
+    <div class="top-actions"><button id="resetBtn" class="btn btn-quiet" type="button">Reset values</button><button id="csvBtn" class="btn btn-accent" type="button">Download data</button></div>
+  </header>
+  <main class="layout">
+    <aside class="preset-panel panel">
+      <div class="panel-heading"><div><span class="eyebrow">CIRCUIT LIBRARY</span><h1>Choose a circuit</h1></div><span class="count">06</span></div>
+      <p class="panel-intro">Select a topology to load its schematic and controls.</p>
+      <nav id="presetList" class="preset-list" aria-label="Op-amp circuit types"></nav>
+      <div class="library-note"><span class="note-icon">i</span><div><b>Ideal op-amp model</b><p>Outputs are limited by the selected supply rails. The schematic is a learning model, not a SPICE-level transistor simulation.</p></div></div>
+      <div class="footer-note">YASHWANT SINHA · OPAMP SIMULATIONS <span>v1.0</span></div>
+    </aside>
+
+    <section class="work-area">
+      <section class="schematic-card panel">
+        <div class="card-head"><div><span class="eyebrow">CIRCUIT VIEW</span><h2 id="schematicTitle">Inverting amplifier</h2></div><span class="model-chip"><i></i> Ideal model</span></div>
+        <div class="schematic-wrap" id="schematicWrap" aria-label="Op-amp circuit schematic"></div>
+        <div class="schematic-caption"><span><i class="legend-wire"></i> Electrical connection</span><span><i class="legend-ground">⏚</i> Ground reference</span><span id="schematicFormula" class="formula">Vout = −(Rf / R1) Vin</span></div>
+      </section>
+
+      <section class="analysis-card panel">
+        <div class="analysis-head"><div><span class="eyebrow">RESPONSE ANALYSIS</span><h2>Simulation results</h2></div><button id="runBtn" class="btn btn-run" type="button"><span>▶</span> Run analysis</button></div>
+        <div class="analysis-tabs" role="tablist" aria-label="Analysis type">
+          <button class="analysis-tab active" data-mode="transient" role="tab" aria-selected="true" type="button">Transient</button>
+          <button class="analysis-tab" data-mode="ac" role="tab" aria-selected="false" type="button">AC sweep</button>
+          <button class="analysis-tab" data-mode="dc" role="tab" aria-selected="false" type="button">DC operating point</button>
+        </div>
+        <div id="analysisOptions" class="analysis-options"></div>
+        <div id="results" class="results" aria-live="polite"><div class="empty-state"><div class="empty-wave">∿</div><b>Ready to simulate</b><span>Set the circuit values, then run an analysis.</span></div></div>
+      </section>
+    </section>
+
+    <aside class="controls-panel panel">
+      <div class="panel-heading controls-heading"><div><span class="eyebrow">CIRCUIT SETUP</span><h2>Parameters</h2></div><span class="edit-tag">EDITABLE</span></div>
+      <div class="controls-scroll">
+        <div id="equationCard" class="equation-card"><span class="eyebrow">TRANSFER RELATION</span><div id="equationText" class="equation-text">Vout = −(Rf / R1) Vin</div><p id="topologyDescription"></p></div>
+        <div id="componentFields" class="field-section"></div>
+        <div class="divider"></div>
+        <div class="field-section"><div class="section-title"><span>INPUT SIGNAL</span><span class="section-sub">1</span></div>
+          <div class="field-row"><label for="v1dc">DC level</label><div class="input-unit"><input id="v1dc" type="number" step="0.1" value="0" aria-label="Input 1 DC level, editable value"><span>V</span></div></div>
+          <div class="field-row"><label for="v1ac">AC amplitude <small>(peak)</small></label><div class="input-unit"><input id="v1ac" type="number" min="0" step="0.1" value="1" aria-label="Input 1 AC amplitude, editable value"><span>V</span></div></div>
+          <div class="field-row"><label for="f1">Frequency</label><div class="input-unit"><input id="f1" type="number" min="0.001" step="100" value="1000" aria-label="Input 1 frequency, editable value"><span>Hz</span></div></div>
+          <div class="field-row"><label for="phase1">Phase</label><div class="input-unit"><input id="phase1" type="number" step="15" value="0" aria-label="Input 1 phase, editable value"><span>°</span></div></div>
+        </div>
+        <div id="input2Section" class="field-section hidden"><div class="section-title"><span>INPUT SIGNAL</span><span class="section-sub">2</span></div>
+          <div class="field-row"><label for="v2dc">DC level</label><div class="input-unit"><input id="v2dc" type="number" step="0.1" value="0.25" aria-label="Input 2 DC level, editable value"><span>V</span></div></div>
+          <div class="field-row"><label for="v2ac">AC amplitude <small>(peak)</small></label><div class="input-unit"><input id="v2ac" type="number" min="0" step="0.1" value="0.5" aria-label="Input 2 AC amplitude, editable value"><span>V</span></div></div>
+          <div class="field-row"><label for="f2">Frequency</label><div class="input-unit"><input id="f2" type="number" min="0.001" step="100" value="500" aria-label="Input 2 frequency, editable value"><span>Hz</span></div></div>
+          <div class="field-row"><label for="phase2">Phase</label><div class="input-unit"><input id="phase2" type="number" step="15" value="0" aria-label="Input 2 phase, editable value"><span>°</span></div></div>
+        </div>
+        <div class="field-section rail-section"><div class="section-title"><span>OUTPUT LIMITS</span><span class="section-sub">MODEL</span></div><div class="field-row"><label for="rail">Supply rail magnitude</label><div class="input-unit"><input id="rail" type="number" min="1" step="1" value="12" aria-label="Supply rail magnitude, editable value"><span>V</span></div></div><p class="field-hint">Output clips at +Vrail and −Vrail.</p></div>
+      </div>
+      <div class="controls-footer"><span class="save-dot"></span><span id="saveStatus">Changes apply when you run an analysis.</span></div>
+    </aside>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
